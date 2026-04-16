@@ -1,0 +1,30 @@
+-- 1.Tạo bảng
+CREATE TABLE CART_ITEMS (
+    CartItemID INT PRIMARY KEY AUTO_INCREMENT,
+    UserID INT,
+    ProductID INT,
+    Quantity INT,
+    AddedDate DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+-- 2. DỮ LIỆU MẪU
+INSERT INTO CART_ITEMS (UserID, ProductID, Quantity) VALUES
+(1, 101, 2),
+(1, 102, 1),
+(2, 101, 3),
+(2, 103, 5); 
+-- 3. ADD TO CART
+UPDATE CART_ITEMS
+SET Quantity = Quantity + 1
+WHERE UserID = 1 AND ProductID = 101;
+-- 4. VIEW CART
+SELECT *
+FROM CART_ITEMS
+WHERE UserID = 1;
+-- 5. UPDATE QUANTITY
+UPDATE CART_ITEMS
+SET Quantity = 5
+WHERE UserID = 1 AND ProductID = 102
+  AND 5 > 0;
+-- 6. REMOVE ITEM
+DELETE FROM CART_ITEMS
+WHERE UserID = 1 AND ProductID = 101;
